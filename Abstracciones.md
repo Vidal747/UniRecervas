@@ -10,6 +10,7 @@ This is the parent abstraction for `Student` and `Administrator`.
 - `identification`
 - `name`
 - `institutionalEmail`
+- `phone`
 - `passwordHash`
 - `status`
 - `createdAt`
