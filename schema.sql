@@ -10,20 +10,22 @@ USE poli_space_reservation;
 -- Clase base abstracta: User
 -- =========================================================
 
-CREATE TABLE users (
-    id CHAR(36) NOT NULL DEFAULT (UUID()),
-    identification VARCHAR(50) NOT NULL,
-    name VARCHAR(150) NOT NULL,
-    institutional_email VARCHAR(150) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    status ENUM('ACTIVE', 'INACTIVE') NOT NULL DEFAULT 'ACTIVE',
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `users` (
+  `id` char(36) NOT NULL DEFAULT uuid(),
+  `identification` varchar(50) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `phone` varchar(100) DEFAULT NULL,
+  `institutional_email` varchar(150) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `status` enum('ACTIVE','INACTIVE') NOT NULL DEFAULT 'ACTIVE',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+    
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_users_identification` (`identification`),
+  UNIQUE KEY `uq_users_institutional_email` (`institutional_email`),
+  KEY `idx_users_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-    PRIMARY KEY (id),
-    UNIQUE KEY uq_users_identification (identification),
-    UNIQUE KEY uq_users_institutional_email (institutional_email),
-    KEY idx_users_status (status)
-) ENGINE = InnoDB;
 
 
 -- =========================================================
